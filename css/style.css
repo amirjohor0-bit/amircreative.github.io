@@ -2741,3 +2741,286 @@ html.project-modal-open { overflow: hidden; }
         display: flex !important;
     }
 }
+/* Animated skill icons */
+.skills-section button.skill-icon {
+    padding: 0;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.skills-section .skill-icon:focus-visible {
+    outline: 2px solid #E6B28E;
+    outline-offset: 4px;
+}
+
+.skills-section .skill-icon.skill-playing {
+    animation-duration: 0.65s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: 1;
+}
+
+/* Graphic Design */
+.skills-grid > .skill-card:nth-child(1) .skill-icon.skill-playing {
+    animation-name: skillDesignSpark;
+}
+
+/* 3D Modelling */
+.skills-grid > .skill-card:nth-child(2) .skill-icon.skill-playing {
+    animation-name: skillModelTurn;
+}
+
+/* Web Programming */
+.skills-grid > .skill-card:nth-child(3) .skill-icon.skill-playing {
+    animation-name: skillCodeWiggle;
+}
+
+@keyframes skillDesignSpark {
+    0%, 100% {
+        transform: rotate(0deg) scale(1);
+    }
+
+    45% {
+        transform: rotate(35deg) scale(1.12);
+    }
+
+    75% {
+        transform: rotate(-8deg) scale(1.04);
+    }
+}
+
+@keyframes skillModelTurn {
+    from {
+        transform: perspective(280px) rotateY(0deg);
+    }
+
+    to {
+        transform: perspective(280px) rotateY(360deg);
+    }
+}
+
+@keyframes skillCodeWiggle {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-4px);
+    }
+
+    50% {
+        transform: translateX(4px);
+    }
+
+    75% {
+        transform: translateX(-2px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skills-section .skill-icon.skill-playing {
+        animation: none !important;
+    }
+}
+/* Consistent Copper outline icons */
+.skills-section .skill-icon svg {
+    display: block;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    pointer-events: none;
+}
+/* Direct contact card */
+.contact-direct {
+    margin-top: 26px;
+    padding: 22px;
+    border: 1px solid rgba(217, 154, 115, 0.35);
+    border-radius: 14px;
+    background: rgba(217, 154, 115, 0.05);
+}
+
+.contact-direct-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #E6B28E;
+}
+
+.contact-direct-heading svg {
+    flex-shrink: 0;
+}
+
+.contact-direct-heading h3 {
+    margin: 0;
+    color: #F3F1ED;
+    font-size: 17px;
+}
+
+.contact-direct-description {
+    margin: 12px 0;
+    color: #BDB7B0;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.contact-direct-email {
+    margin: 0 0 18px;
+    color: #E6B28E;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.contact-direct-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.contact-email-link,
+.contact-copy-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid #D99A73;
+    border-radius: 8px;
+    font: 700 12px/1.5 Arial, sans-serif;
+    cursor: pointer;
+}
+
+.contact-email-link {
+    color: #191B20;
+    background: #D99A73;
+}
+
+.contact-copy-button {
+    color: #E6B28E;
+    background: transparent;
+}
+
+.contact-email-link:hover {
+    background: #E6B28E;
+}
+
+.contact-copy-button:hover {
+    background: rgba(217, 154, 115, 0.12);
+}
+
+.contact-copy-button[aria-busy="true"] {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.contact-email-link:focus-visible,
+.contact-copy-button:focus-visible {
+    outline: 2px solid #F3F1ED;
+    outline-offset: 3px;
+}
+
+.contact-copy-status {
+    min-height: 20px;
+    margin: 12px 0 0;
+    color: #E6B28E;
+    font-size: 12px;
+}
+
+.contact-social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin-top: 18px;
+}
+
+.contact-social-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    color: #E6B28E;
+    font-size: 12px;
+}
+
+.contact-social-links a:hover {
+    text-decoration: underline;
+}
+
+.contact-social-links a:focus-visible {
+    outline: 2px solid #F3F1ED;
+    outline-offset: 3px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .contact-direct {
+        padding: 18px;
+    }
+
+    .contact-email-link,
+    .contact-copy-button {
+        flex: 1 1 100%;
+    }
+}
+/* Contact button icons */
+.contact-action-icon {
+    display: block;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    pointer-events: none;
+    transition: transform 0.22s ease;
+}
+
+.contact-email-link,
+.contact-copy-button {
+    gap: 8px;
+}
+
+/* Social buttons */
+.contact-social-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.contact-social-links a {
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 8px;
+    border: 1px solid rgba(217, 154, 115, 0.35);
+    border-radius: 8px;
+    background: #23262D;
+
+    transition:
+        border-color 0.22s ease,
+        background 0.22s ease;
+}
+
+.contact-social-links a:hover {
+    border-color: #D99A73;
+    background: rgba(217, 154, 115, 0.12);
+    text-decoration: none;
+}
+
+/* Gentle icon movement */
+@media (hover: hover) {
+    .contact-email-link:hover .contact-action-icon,
+    .contact-copy-button:hover .contact-action-icon,
+    .contact-social-links a:hover .contact-action-icon {
+        transform: translateY(-2px);
+    }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+    .contact-social-links {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .contact-direct .contact-action-icon {
+        transition: none !important;
+        transform: none !important;
+    }
+}
